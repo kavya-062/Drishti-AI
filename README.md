@@ -5,6 +5,16 @@ A modular, portfolio-grade Streamlit application combining **physics-informed pr
 ## Problem
 Unplanned production disruptions cause downtime, defects, material stockouts, and financial loss. Drishti AI demonstrates how machine-level sensor physics and plant operational context can be combined to prioritize attention, explain likely failure mechanisms, and compare response plans by **net economic benefit** (loss avoided minus intervention cost) as well as risk reduction.
 
+## Demo
+
+### Factory Floor Risk Monitor
+![Factory floor risk monitor](docs/images/dashboard.png)
+
+### ROI-Aware Rescue Simulator
+![ROI-aware rescue simulator](docs/images/rescue-simulator.png)
+
+### Technical Details
+![Technical details metrics](docs/images/technical-metrics.png)
 ## Key Capabilities
 - **10-machine factory floor monitor** with color-coded risk bands (`Low` / `Moderate` / `High` / `Critical`).
 - **Physics-informed ML pipeline (`v6-calibrated-cv`)** trained on the AI4I 2020 benchmark dataset (10,000 milling records), comparing **4 candidate models** (including `HistGradientBoosting` with and without `class_weight="balanced"`, `Random Forest`, and `Logistic Regression`) alongside a **deterministic physics rule baseline (`HDF/PWF/OSF/TWF`)**, with **5-fold Stratified CV** and **Brier-score calibration gating**.
