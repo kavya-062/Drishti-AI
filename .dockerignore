@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.git/
+*.py[cod]
+runtime_data/
+models/*.pkl
+models/*.json
+.env
+.DS_Store

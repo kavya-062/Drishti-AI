@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+models/*.pkl
+models/*.json
+!models/.gitkeep
+data/*.csv
+!data/.gitkeep
+.env
+.DS_Store
+runtime_data/
