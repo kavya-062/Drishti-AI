@@ -24,10 +24,11 @@ Unplanned production disruptions cause downtime, defects, material stockouts, an
 AI4I 2020 CSV (or physics fallback)
         │
         ▼
-src/data.py         → Physics features (temp_diff, power_w, overstrain_index, type_code)
+src/data.py         → Physics features (temp_diff, power_w, overstrain_index, overstrain_ratio, type_code)
         │
         ▼
-src/model.py        → 4-model stratified 60/20/20 CV, validation-only selection & threshold tuning
+src/model.py        → 4-model stratified 60/20/20 split + 5-fold CV, Brier calibration check,
+                      validation-only selection & threshold tuning
         │              + SHA-256 verified model/metadata cache
         ▼
 src/risk_engine.py  → Six-factor score + single-source risk bands + HDF/PWF/OSF/TWF hints
@@ -41,7 +42,7 @@ app.py              → Thin Streamlit Command Center + CSV export & audit trail
 
 ## Project Structure
 ```text
-DrishtiAI/
+Drishti-AI/
 ├── app.py                     # Thin Streamlit UI layer
 ├── src/
 │   ├── __init__.py
@@ -76,6 +77,7 @@ On first run after upgrading to `v6-calibrated-cv`, the app automatically detect
 ## How to Test
 ```bash
 python -m pytest -q
+# 33 passed
 ```
 
 Tests run strictly against `src/` using `tmp_path` isolation and `DummyModel`, so they **do not** import Streamlit UI code or overwrite `models/drishti_model.pkl`. Coverage includes:
